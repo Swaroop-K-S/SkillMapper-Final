@@ -1,0 +1,18 @@
+
+@keyframes ticker {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.ticker-wrap .ticker-move {
+  animation: ticker 30s linear infinite;
+  white-space: nowrap;
+}
+
+.ticker-wrap:hover .ticker-move {
+    animation-play-state: paused;
+}

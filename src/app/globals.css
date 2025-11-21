@@ -1,0 +1,314 @@
+
+@import 'react-grid-layout/css/styles.css';
+@import 'react-resizable/css/styles.css';
+@import 'react-big-calendar/lib/addons/dragAndDrop/styles.css';
+@import './../components/market-pulse-widget.css';
+
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  font-family: var(--font-body), Arial, Helvetica, sans-serif;
+}
+
+@layer base {
+  :root {
+    --background: 222 84% 4.9%;
+    --foreground: 210 40% 98%;
+    --card: 227 18% 11%; /* #151923 */
+    --card-foreground: 210 40% 98%;
+    --popover: 222 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 239 67% 65%; /* #a89cf6 */
+    --primary-foreground: 222.2 47.4% 11.2%;
+    --secondary: 217 33% 17%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 265 67% 62%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 244 72% 67%;
+    --radius: 0.5rem;
+
+    --chart-1: 244 51% 37%;
+    --chart-2: 142 71% 45%;
+    --chart-3: 197 37% 24%;
+    --chart-4: 43 74% 66%;
+    --chart-5: 27 87% 67%;
+    
+    --sidebar-background: 240 4.8% 95.9%;
+    --sidebar-foreground: 240 5.9% 10%;
+    --sidebar-primary: 221 83% 53%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 5.9% 90%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 240 5.9% 90%;
+    --sidebar-ring: 221 83% 53%;
+  }
+
+  .dark {
+    --background: 224 71% 4%; /* #0f111a */
+    --foreground: 213 31% 91%;
+    --card: 227 18% 11%; /* #151923 */
+    --card-foreground: 213 31% 91%;
+    --popover: 224 71% 4%;
+    --popover-foreground: 213 31% 91%;
+    --primary: 239 67% 65%; /* #a89cf6 */
+    --primary-foreground: 222.2 47.4% 11.2%;
+    --secondary: 224 71% 4%;
+    --secondary-foreground: 213 31% 91%;
+    --muted: 215 28% 17%;
+    --muted-foreground: 215 20% 65%;
+    --accent: 265 72% 67%;
+    --accent-foreground: 240 10% 3.9%;
+    --destructive: 0 63% 31%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 215 28% 17%;
+    --input: 215 28% 17%;
+    --ring: 244 82% 77%;
+
+    --chart-1: 244 51% 37%;
+    --chart-2: 142 71% 45%;
+    --chart-3: 197 37% 24%;
+    --chart-4: 43 74% 66%;
+    --chart-5: 27 87% 67%;
+    
+    --sidebar-background: 240 3.7% 11.9%;
+    --sidebar-foreground: 0 0% 98%;
+    --sidebar-primary: 221 83% 53%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 25.9%;
+    --sidebar-accent-foreground: 0 0% 98%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 221 83% 53%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@layer components {
+  [data-sidebar="sidebar"] {
+    @apply backdrop-blur-lg;
+  }
+}
+
+@layer utilities {
+    @keyframes pulse-orange {
+      50% {
+        background-color: hsl(24 9.8% 10%); /* bg-muted-foreground */
+      }
+    }
+    .animate-pulse-orange {
+      animation: pulse-orange 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+    @keyframes pulse-glow {
+      0%, 100% {
+        box-shadow: 0 0 15px 5px hsla(var(--primary), 0.4);
+      }
+      50% {
+        box-shadow: 0 0 25px 10px hsla(var(--primary), 0.2);
+      }
+    }
+    .animate-pulse-glow {
+      animation: pulse-glow 3s ease-in-out infinite;
+    }
+     @keyframes wave {
+      0% { transform: translateX(0); }
+      50% { transform: translateX(-25%); }
+      100% { transform: translateX(0); }
+    }
+    .animate-wave {
+      animation: wave 3s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+    }
+}
+
+/* React Grid Layout Styles */
+.react-grid-layout {
+  position: relative;
+  transition: height 200ms ease;
+}
+.react-grid-item {
+  transition: all 200ms ease;
+  transition-property: left, top;
+}
+.react-grid-item.cssTransforms {
+  transition-property: transform;
+}
+.react-grid-item.resizing {
+  z-index: 10;
+  will-change: width, height;
+}
+.react-grid-item.react-draggable-dragging {
+  transition: none;
+  z-index: 30;
+  will-change: transform;
+}
+.react-grid-item.react-grid-placeholder {
+  background: rgba(79, 70, 229, 0.2) !important;
+  border: 2px dashed #a89cf6 !important;
+  border-radius: 0.75rem;
+  opacity: 0.8;
+  transition-duration: 100ms;
+  z-index: 2;
+  user-select: none;
+}
+.react-grid-item > .react-resizable-handle {
+  position: absolute;
+  z-index: 100;
+  display: block;
+  pointer-events: auto;
+}
+
+/* Invisible side handles */
+.react-resizable-handle-s {
+  bottom: -10px; /* Extend outside */
+  left: 0;
+  width: 100%;
+  height: 20px; /* Wider hit area */
+  cursor: ns-resize;
+}
+.react-resizable-handle-w {
+  top: 0;
+  left: -10px; /* Extend outside */
+  width: 20px; /* Wider hit area */
+  height: 100%;
+  cursor: ew-resize;
+}
+.react-resizable-handle-e {
+  top: 0;
+  right: -10px; /* Extend outside */
+  width: 20px; /* Wider hit area */
+  height: 100%;
+  cursor: ew-resize;
+}
+.react-resizable-handle-n {
+  top: -10px; /* Extend outside */
+  left: 0;
+  width: 100%;
+  height: 20px; /* Wider hit area */
+  cursor: ns-resize;
+}
+
+/* Visual corner handle */
+.react-resizable-handle-se {
+  bottom: 0;
+  right: 0;
+  width: 20px;
+  height: 20px;
+  cursor: se-resize;
+}
+.react-resizable-handle-se::after {
+  content: "";
+  position: absolute;
+  right: 3px;
+  bottom: 3px;
+  width: 5px;
+  height: 5px;
+  border-right: 2px solid hsl(var(--muted-foreground) / 0.4);
+  border-bottom: 2px solid hsl(var(--muted-foreground) / 0.4);
+}
+
+/* Corner handles */
+.react-resizable-handle-sw { top: auto; right: auto; bottom: 0; left: 0; cursor: sw-resize; transform: rotate(90deg); }
+.react-resizable-handle-nw { top: 0; right: auto; bottom: auto; left: 0; cursor: nw-resize; transform: rotate(180deg); }
+.react-resizable-handle-ne { top: 0; right: 0; bottom: auto; left: auto; cursor: ne-resize; transform: rotate(270deg); }
+
+
+/* Custom scrollbar utility */
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none; /* IE and Edge */
+    scrollbar-width: none; /* Firefox */
+  }
+}
+
+/* react-big-calendar premium dark mode styles */
+.rbc-calendar {
+  @apply bg-slate-950 text-slate-200;
+}
+
+.rbc-month-view, .rbc-time-view, .rbc-time-content, .rbc-time-header-content, .rbc-header, .rbc-day-bg, .rbc-month-row, .rbc-day-bg + .rbc-day-bg {
+  border-color: #1e293b !important;
+}
+
+.rbc-time-view .rbc-day-slot,
+.rbc-time-view .rbc-timeslot-group {
+    border-color: #1e293b !important;
+}
+
+.rbc-time-column {
+    border-right: 1px solid #1e293b !important;
+}
+
+
+.rbc-time-gutter .rbc-timeslot-group, .rbc-time-gutter {
+    @apply text-slate-500;
+    border-color: transparent !important;
+}
+
+.rbc-header {
+  @apply bg-transparent border-b text-slate-400 font-semibold uppercase text-xs tracking-wider;
+}
+
+.rbc-day-bg {
+  background: transparent !important;
+}
+
+.rbc-off-range-bg {
+  background: #020617 !important;
+}
+
+.rbc-date-cell > a {
+    @apply text-slate-200;
+}
+
+.rbc-off-range .rbc-date-cell > a {
+  @apply text-slate-600;
+}
+
+.rbc-today {
+    background-color: rgba(99, 102, 241, 0.05) !important;
+}
+
+.rbc-event {
+  border: none;
+  box-shadow: none;
+  padding: 4px 8px;
+}
+
+.rbc-current-time-indicator {
+    @apply bg-red-500;
+    height: 2px;
+    z-index: 20;
+}
+
+.rbc-current-time-indicator::before {
+    content: '';
+    @apply absolute -left-1 -top-1 w-3 h-3 rounded-full bg-red-500;
+}
+
+.rbc-addons-dnd .rbc-addons-dnd-resizable {
+  z-index: 25;
+}
+
+.rbc-addons-dnd .rbc-addons-dnd-resize-ns-icon,
+.rbc-addons-dnd .rbc-addons-dnd-resize-ew-icon {
+  background-color: hsl(var(--primary));
+  border-color: hsl(var(--primary-foreground));
+}

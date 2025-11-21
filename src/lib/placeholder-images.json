@@ -1,0 +1,64 @@
+{
+  "placeholderImages": [
+    {
+      "id": "user-avatar-1",
+      "description": "User avatar placeholder",
+      "imageUrl": "https://images.unsplash.com/photo-1521119989659-a83eee488004?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxwZXJzb24lMjBwb3J0cmFpdHxlbnwwfHx8fDE3NjM0NzE1OTl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "person portrait"
+    },
+    {
+      "id": "user-avatar-2",
+      "description": "User avatar placeholder 2",
+      "imageUrl": "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxtYWxlJTIwcG9ydHJhaXR8ZW58MHx8fHwxNzYzNjk0MDQyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "male portrait"
+    },
+    {
+      "id": "user-avatar-3",
+      "description": "User avatar placeholder 3",
+      "imageUrl": "https://images.unsplash.com/photo-1580489944761-15a19d654956?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxmZW1hbGUlMjBwb3J0cmFpdHxlbnwwfHx8fDE3NjM2OTQwODJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "female portrait"
+    },
+    {
+      "id": "project-thumb-1",
+      "description": "E-commerce project thumbnail",
+      "imageUrl": "https://images.unsplash.com/photo-1674027392887-751d6396b710?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxvbmxpbmUlMjBzdG9yZXxlbnwwfHx8fDE3NjM0NTU0MTB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "online store"
+    },
+    {
+      "id": "project-thumb-2",
+      "description": "Social media project thumbnail",
+      "imageUrl": "https://images.unsplash.com/photo-1553379027-34913cb52c1a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxzb2NpYWwlMjBkYXNoYm9hcmR8ZW58MHx8fHwxNzYzNTA4OTYyfDA&ixlib.rb-4.1.0&q=80&w=1080",
+      "imageHint": "social dashboard"
+    },
+    {
+      "id": "project-thumb-3",
+      "description": "Task app project thumbnail",
+      "imageUrl": "https://images.unsplash.com/photo-1758272421516-9593de0fb5bf?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHx0YXNrJTIwbWFuYWdlcnxlbnwwfHx8fDE3NjM0NjQ1NzR8MA&ixlib.rb-4.1.0&q=80&w=1080",
+      "imageHint": "task manager"
+    },
+    {
+      "id": "project-thumb-4",
+      "description": "Project management thumbnail",
+      "imageUrl": "https://images.unsplash.com/photo-1517048676732-d65bc937f952?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxwcm9qZWN0JTIwbWFuYWdlbWVudHxlbnwwfHx8fDE3MjE4MzcyMjB8MA&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageHint": "team meeting"
+    },
+    {
+      "id": "project-thumb-5",
+      "description": "Communication thumbnail",
+      "imageUrl": "https://images.unsplash.com/photo-1543269865-cbf427effbad?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjb21tdW5pY2F0aW9ufGVufDB8fHx8MTcyMTgzNzI1OHww&ixlib.rb-4.1.0&q=80&w=1080",
+      "imageHint": "team communication"
+    },
+    {
+      "id": "source-logo-1",
+      "description": "React Docs Logo",
+      "imageUrl": "https://images.unsplash.com/photo-1633356122544-f134324a6cee?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxyZWFjdCUyMGxvZ298ZW58MHx8fHwxNzIyMjExOTM4fDA&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageHint": "react logo"
+    },
+    {
+      "id": "source-logo-2",
+      "description": "TED Talks Logo",
+      "imageUrl": "https://images.unsplash.com/photo-1556180277-a8b34f07536d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx0ZWR4fGVufDB8fHx8MTcyMjI3MzgzNnww&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageHint": "stage microphone"
+    }
+  ]
+}

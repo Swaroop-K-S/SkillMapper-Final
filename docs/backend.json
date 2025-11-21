@@ -1,0 +1,93 @@
+{
+  "entities": {
+    "Student": {
+      "title": "Student",
+      "description": "Represents a student user in the system.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "The unique identifier for the student." },
+        "name": { "type": "string", "description": "The full name of the student." },
+        "email": { "type": "string", "format": "email", "description": "The email address of the student." },
+        "readinessScore": { "type": "number", "description": "The AI-calculated readiness score." },
+        "xp": { "type": "number", "description": "Total experience points earned." },
+        "level": { "type": "number", "description": "The current level of the student." }
+      },
+      "required": ["uid", "name", "email"]
+    },
+    "Task": {
+      "title": "Task",
+      "description": "A single task assigned to a student.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "type": { "type": "string", "enum": ["coding", "mcq", "soft-skill", "project-milestone"] },
+        "difficulty": { "type": "string", "enum": ["easy", "medium", "hard"] },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "points": { "type": "number" },
+        "completed": { "type": "boolean" }
+      },
+      "required": ["id", "type", "title", "points"]
+    },
+    "Project": {
+      "title": "Project",
+      "description": "A project that a student or team can work on.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "status": { "type": "string", "enum": ["In Progress", "Completed", "Not Started"] },
+        "members": {
+          "type": "array",
+          "items": {
+            "$ref": "#/backend/entities/Student"
+          },
+          "description": "A list of students who are members of this project."
+        }
+      },
+      "required": ["id", "title"]
+    },
+    "ProjectInvite": {
+      "title": "Project Invite",
+      "description": "Represents an invitation for a user to join a project.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique identifier for the invitation." },
+        "email": { "type": "string", "format": "email", "description": "Email of the user being invited." },
+        "role": { "type": "string", "description": "The role assigned to the invited user (e.g., 'frontend', 'backend')." },
+        "status": { "$ref": "#/backend/entities/InviteStatus" },
+        "token": { "type": "string", "description": "A unique token for the invitation link." },
+        "expiresAt": { "type": "string", "format": "date-time", "description": "The expiration date and time for the invitation." }
+      },
+      "required": ["id", "email", "status", "token", "expiresAt", "projectId"]
+    },
+    "InviteStatus": {
+        "title": "Invite Status",
+        "description": "The status of a project invitation.",
+        "type": "string",
+        "enum": ["PENDING", "ACCEPTED", "DECLINED"]
+    }
+  },
+  "auth": {
+    "providers": ["Google", "Email"]
+  },
+  "firestore": {
+    "/students/{studentId}": {
+      "schema": { "$ref": "#/backend/entities/Student" },
+      "description": "Stores public profiles for student users."
+    },
+    "/students/{studentId}/tasks/{taskId}": {
+      "schema": { "$ref": "#/backend/entities/Task" },
+      "description": "A subcollection for tasks assigned to a specific student."
+    },
+    "/projects/{projectId}": {
+      "schema": { "$ref": "#/backend/entities/Project" },
+      "description": "Stores details about collaborative and solo projects."
+    },
+    "/projects/{projectId}/invites/{inviteId}": {
+      "schema": { "$ref": "#/backend/entities/ProjectInvite" },
+      "description": "Stores pending and accepted invitations for a project."
+    }
+  }
+}
