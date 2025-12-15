@@ -40,25 +40,25 @@ const CustomTooltip = ({ active, payload, label }: any) => {
 
 
 export function SkillsComparisonChart({ data }: SkillsComparisonChartProps) {
-    return (
-        <ChartContainer config={chartConfig} className="w-full h-full">
-            <ResponsiveContainer>
-                <BarChart data={data} margin={{ top: 20, right: 20, left: -10, bottom: 0 }}>
-                    <CartesianGrid vertical={false} />
-                    <XAxis
-                        dataKey="name"
-                        tickLine={false}
-                        tickMargin={10}
-                        axisLine={false}
-                        tick={{ fill: "hsl(var(--foreground))", fontSize: 12 }}
-                    />
-                    <YAxis allowDecimals={false} tick={{ fill: "hsl(var(--foreground))", fontSize: 12 }} />
-                    <ChartTooltip cursor={true} content={<CustomTooltip />} />
-                    <Legend verticalAlign="top" />
-                    <Bar dataKey="required" fill="hsl(var(--muted-foreground))" radius={[4, 4, 0, 0]} />
-                    <Bar dataKey="current" fill="var(--color-current)" radius={[4, 4, 0, 0]} />
-                </BarChart>
-            </ResponsiveContainer>
-        </ChartContainer>
-    )
+  return (
+    <ChartContainer config={chartConfig} className="w-full h-full">
+      <ResponsiveContainer width="100%" height="100%">
+        <BarChart data={data} margin={{ top: 20, right: 20, left: -10, bottom: 0 }}>
+          <CartesianGrid vertical={false} />
+          <XAxis
+            dataKey="name"
+            tickLine={false}
+            tickMargin={10}
+            axisLine={false}
+            tick={{ fill: "hsl(var(--foreground))", fontSize: 12 }}
+          />
+          <YAxis allowDecimals={false} tick={{ fill: "hsl(var(--foreground))", fontSize: 12 }} />
+          <ChartTooltip cursor={true} content={<CustomTooltip />} />
+          <Legend verticalAlign="top" />
+          <Bar dataKey="required" fill="hsl(var(--muted-foreground))" radius={[4, 4, 0, 0]} />
+          <Bar dataKey="current" fill="var(--color-current)" radius={[4, 4, 0, 0]} />
+        </BarChart>
+      </ResponsiveContainer>
+    </ChartContainer>
+  )
 }

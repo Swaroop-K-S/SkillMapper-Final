@@ -3,10 +3,10 @@
 
 import { Bar, BarChart, CartesianGrid, XAxis, YAxis, ResponsiveContainer } from 'recharts';
 import {
-  ChartConfig,
-  ChartContainer,
-  ChartTooltip,
-  ChartTooltipContent,
+    ChartConfig,
+    ChartContainer,
+    ChartTooltip,
+    ChartTooltipContent,
 } from '@/components/ui/chart';
 
 type WeeklyProgressChartProps = {
@@ -14,16 +14,16 @@ type WeeklyProgressChartProps = {
 };
 
 const chartConfig = {
-  points: {
-    label: "Points",
-    color: "hsl(var(--primary))",
-  },
+    points: {
+        label: "Points",
+        color: "hsl(var(--primary))",
+    },
 } satisfies ChartConfig;
 
 export function WeeklyProgressChart({ data }: WeeklyProgressChartProps) {
     return (
         <ChartContainer config={chartConfig} className="h-[120px] w-full">
-            <ResponsiveContainer>
+            <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={data} margin={{ top: 20, right: 10, left: -20, bottom: 0 }}>
                     <CartesianGrid vertical={false} />
                     <XAxis

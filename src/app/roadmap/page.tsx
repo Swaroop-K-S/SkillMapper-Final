@@ -65,7 +65,12 @@ export default function RoadmapPage() {
           const newRoadmap = [...prevRoadmap];
           const activeStationIndex = newRoadmap.findIndex(s => s.status === 'active');
           if (activeStationIndex !== -1) {
-            newRoadmap[activeStationIndex].badges?.push(techUpdate.newBadge!);
+            const existingBadges = newRoadmap[activeStationIndex].badges || [];
+            // Check if badge already exists to avoid duplicate keys
+            const badgeExists = existingBadges.some(b => b.name === techUpdate.newBadge!.name);
+            if (!badgeExists) {
+              newRoadmap[activeStationIndex].badges = [...existingBadges, techUpdate.newBadge!];
+            }
           }
           return newRoadmap;
         });
@@ -94,11 +99,11 @@ export default function RoadmapPage() {
   };
 
   const handleReviewChanges = () => {
-     // Here you could scroll to the updated module or highlight it
+    // Here you could scroll to the updated module or highlight it
     console.log("Reviewing changes...");
     const activeStationElement = document.getElementById('active-station');
     if (activeStationElement) {
-        activeStationElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      activeStationElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
   }
 
@@ -161,11 +166,11 @@ export default function RoadmapPage() {
           </div>
         </div>
       </header>
-        
+
       {showUpdate && (
-        <CurriculumUpdateBanner 
-          onReview={handleReviewChanges} 
-          onDismiss={() => setShowUpdate(false)} 
+        <CurriculumUpdateBanner
+          onReview={handleReviewChanges}
+          onDismiss={() => setShowUpdate(false)}
         />
       )}
 

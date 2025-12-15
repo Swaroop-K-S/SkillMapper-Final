@@ -22,7 +22,7 @@ const chartConfig = {
 export function TimeDistributionChart({ data }: TimeDistributionChartProps) {
   return (
     <ChartContainer config={chartConfig} className="h-[200px] w-full">
-      <ResponsiveContainer>
+      <ResponsiveContainer width="100%" height="100%">
         <PieChart>
           <ChartTooltip cursor={false} content={<ChartTooltipContent hideLabel />} />
           <Pie
@@ -39,7 +39,7 @@ export function TimeDistributionChart({ data }: TimeDistributionChartProps) {
               <Cell key={`cell-${entry.name}`} fill={entry.color} />
             ))}
           </Pie>
-           <Legend
+          <Legend
             content={({ payload }) => {
               return (
                 <ul className="grid gap-1.5 mt-4">
